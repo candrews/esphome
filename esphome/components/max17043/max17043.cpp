@@ -41,6 +41,12 @@ void MAX17043Component::dump_config() {
   LOG_UPDATE_INTERVAL(this);
   LOG_SENSOR("  ", "Battery Voltage", this->voltage_sensor_);
   LOG_SENSOR("  ", "Battery Level", this->battery_remaining_sensor_);
+  uint16_t vcell = 0, soc = 0;
+  this->read_byte_16(max170xx::REG_VCELL, &vcell);
+  this->read_byte_16(max170xx::REG_SOC, &soc);
+  // TEST ONLY
+  ESP_LOGW(TAG, "TEST: quick-starts since boot: %u, now %.2f%% at %.3f V", this->quick_starts_, soc / 256.0f,
+           vcell * max170xx::VCELL_VOLTS_PER_LSB);
 }
 
 }  // namespace esphome::max17043

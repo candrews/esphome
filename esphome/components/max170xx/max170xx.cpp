@@ -79,8 +79,11 @@ template<Model MODEL> void MAX170xxComponent<MODEL>::quick_start_if_off_() {
 
   ESP_LOGW(TAG, "Level %u%% does not match %.3f V; restarting the estimate from the voltage", percent,
            vcell * VCELL_VOLTS_PER_LSB);
-  if (!this->write_byte_16(REG_MODE, MODE_QUICK_START))
+  if (!this->write_byte_16(REG_MODE, MODE_QUICK_START)) {
     this->status_set_warning(LOG_STR("Quick-start write failed"));
+    return;
+  }
+  this->quick_starts_++;  // TEST ONLY
 }
 
 template<Model MODEL> void MAX170xxComponent<MODEL>::sleep_mode() {

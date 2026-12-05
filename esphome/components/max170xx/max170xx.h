@@ -37,7 +37,7 @@ static constexpr uint16_t vcell_raw(uint32_t millivolts) { return millivolts * 6
 // A single Li-ion cell rests near 75% at 3.90 V and near 10% at 3.50 V; the wide margins absorb charge current
 // and load, so only an estimate that is plainly wrong after sleeping through a charge or discharge is restarted.
 static constexpr uint16_t QUICK_START_VCELL_HIGH = vcell_raw(3900);
-static constexpr uint8_t QUICK_START_SOC_BELOW = 10;
+static constexpr uint8_t QUICK_START_SOC_BELOW = 101;  // TEST ONLY: any level at 3.90 V or more
 static constexpr uint16_t QUICK_START_VCELL_LOW = vcell_raw(3500);
 static constexpr uint8_t QUICK_START_SOC_FROM = 70;
 
@@ -72,6 +72,9 @@ template<Model MODEL> class MAX170xxComponent : public PollingComponent, public 
   void quick_start_if_off_();
 
   bool configured_{false};
+
+ public:
+  uint8_t quick_starts_{0};  // TEST ONLY
 };
 
 extern template class MAX170xxComponent<Model::MODEL_MAX17043>;
